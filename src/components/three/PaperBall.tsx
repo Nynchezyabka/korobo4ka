@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
-import paperAsset from "@/assets/paper-ball-lite.glb.asset.json";
+const paperAsset = { url: "/media/paper-ball-lite.glb" };
 import { rng } from "@/lib/three/geometry";
 
 interface Props {

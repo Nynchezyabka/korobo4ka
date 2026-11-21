@@ -53,7 +53,7 @@ export default defineConfig({
         // HTML не предкэшируем: навигацию обслуживает NetworkFirst (см. ниже),
         // иначе старая index.html отдаётся из кэша и приложение «не обновляется».
         globPatterns: ["**/*.{js,css,ico,png,svg,woff2}"],
-        globIgnores: ["**/Assets/**", "**/*.glb"],
+        globIgnores: ["**/Assets/**", "**/media/**", "**/*.glb"],
         navigateFallback: null,
         skipWaiting: true,
         cleanupOutdatedCaches: true,

@@ -3,8 +3,8 @@ import { Canvas } from "@react-three/fiber";
 import { useApp } from "@/App";
 import type { CategoryId, Task } from "@/types";
 import { Scene } from "@/components/three/Scene";
-import bgLandscape from "@/assets/bg-landscape.webp.asset.json";
-import bgPortrait from "@/assets/bg-portrait-desk.png.asset.json";
+const bgLandscape = { url: "/media/bg-landscape.webp" };
+const bgPortrait = { url: "/media/bg-portrait-desk.png" };
 
 interface Props {
   onRandomTask: (categories: CategoryId[]) => void;
