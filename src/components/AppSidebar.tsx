@@ -40,7 +40,7 @@ export function AppSidebar({ currentPage, onNavigate, onOpenSettings }: Props) {
   return (
     <aside
       className={cn(
-        "fixed left-0 top-0 h-full z-[100] flex flex-col bg-background border-r border-border shadow-lg transition-all duration-300 ease-in-out",
+        "fixed left-0 top-0 h-full z-[100] hidden md:flex flex-col bg-background border-r border-border shadow-lg transition-all duration-300 ease-in-out",
         expanded ? "w-52" : "w-12"
       )}
     >

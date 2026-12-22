@@ -5,20 +5,25 @@ import { cn } from "@/lib/utils";
 export function LocationToggle({ className }: { className?: string }) {
   const current = useCurrentLocation();
   return (
-    <div className={cn("flex items-center justify-center gap-1.5 flex-wrap", className)}>
-      <span className="text-xs text-muted-foreground mr-0.5">Где я сейчас?</span>
+    <div
+      role="group"
+      aria-label="Где я сейчас?"
+      title="Где я сейчас? Случайное дело подбирается под это место"
+      className={cn("location-toggle inline-flex items-center rounded-full border border-border/60 bg-background/70 p-0.5 backdrop-blur", className)}
+    >
       {LOCATIONS.map((l) => (
         <button
           key={l.id}
           onClick={() => setCurrentLocation(l.id)}
+          aria-pressed={current === l.id}
           className={cn(
-            "text-xs px-2.5 py-1 rounded-full border transition-all active:scale-95",
+            "text-[11px] sm:text-xs px-2.5 py-1 rounded-full transition-all active:scale-95 whitespace-nowrap",
             current === l.id
-              ? "border-primary/40 bg-primary/10 text-foreground font-semibold"
-              : "border-border/60 bg-background/60 text-muted-foreground hover:text-foreground"
+              ? "bg-primary/15 text-foreground font-semibold"
+              : "text-muted-foreground hover:text-foreground"
           )}
         >
-          <l.icon size={13} className="inline -mt-0.5 mr-1" />{l.label}
+          <l.icon size={12} className="inline -mt-0.5 mr-1" />{l.label}
         </button>
       ))}
     </div>

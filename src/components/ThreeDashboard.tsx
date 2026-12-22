@@ -44,7 +44,7 @@ export function ThreeDashboard({ onRandomTask, onViewTasks }: Props) {
       />
       <div className="three-home-shade absolute inset-0 pointer-events-none" />
 
-      <div className="absolute inset-y-0 left-12 right-0">
+      <div className="absolute inset-y-0 left-0 md:left-12 right-0">
         <Canvas
           className="absolute inset-0"
           shadows

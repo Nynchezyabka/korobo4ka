@@ -7,7 +7,7 @@ import { CATEGORIES, CategoryId, RECURRENCE_LABELS, WEEKDAYS, RecurrenceType } f
 import { DraftItem, DraftKind, normalizeItems, applyDraft } from "@/lib/braindump";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { Wand2, Mic, Loader2, Trash2, Check, StickyNote, ChevronDown, Paperclip, Link2, Sparkles, ListChecks } from "lucide-react";
+import { Wand2, Mic, Loader2, Trash2, Check, StickyNote, ChevronDown, Paperclip, Link2, Sparkles, ListChecks, Feather } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useNotes, markNotesProcessed, removeNote, restoreNote, addNote, Note } from "@/lib/notes";
 import { showUndoToast } from "@/lib/undoDelete";
@@ -273,6 +273,30 @@ export function BraindumpPanel() {
         )}
       </div>
 
+      {pendingNotes.length > 0 && (
+        <div className="rounded-xl border border-primary/30 bg-primary/5 p-2.5 space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-sm sm:text-base font-semibold flex items-center gap-1.5"><StickyNote size={15} /> Записанные мысли · {pendingNotes.length}</h3>
+            <button onClick={() => takeNotes(pendingNotes.map((n) => n.id))} className="text-xs sm:text-sm font-medium px-3 py-1.5 rounded-full bg-primary text-primary-foreground active:scale-95 transition-all">Все в разбор</button>
+          </div>
+          <p className="text-[11px] text-muted-foreground">Заметка уходит в поле ниже — после «Разобрать» её можно подтвердить как задачу, проект или повтор. Можно и оставить как есть.</p>
+          {pendingNotes.map((n) => (
+            <div key={n.id} data-fx-row className="flex items-start gap-2 rounded-lg bg-muted/30 p-2">
+              <p className="flex-1 min-w-0 text-sm whitespace-pre-wrap break-words">{n.text}</p>
+              <button onClick={() => takeNotes([n.id])} className="text-xs px-2 py-1 rounded border border-border hover:bg-muted shrink-0">В разбор</button>
+              <button onClick={(e) => { burnInPlace(e.currentTarget, { text: n.text }); deleteNote(n); }} className="p-1.5 text-muted-foreground hover:text-destructive shrink-0" title="Удалить заметку"><Trash2 size={14} /></button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {pendingNotes.length === 0 && processedNotes.length > 0 && !text.trim() && !items && !sortLines && (
+        <div className="rounded-xl border border-border bg-muted/30 px-3 py-4 text-center">
+          <p className="font-display text-lg text-primary flex items-center justify-center gap-2"><Feather size={18} /> Голова чиста</p>
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">Все записанные мысли разложены. Можно выдохнуть — или записать то, что появится потом.</p>
+        </div>
+      )}
+
       <div className="rounded-xl border border-border bg-background p-2.5">
         <textarea
           value={text}
@@ -380,23 +404,6 @@ export function BraindumpPanel() {
           setTasks={app.setTasks}
           onDone={(left) => { setSortLines(null); setText(left.join("\n")); }}
         />
-      )}
-
-      {pendingNotes.length > 0 && (
-        <div className="rounded-xl border border-dashed border-border p-2.5 space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-semibold flex items-center gap-1.5"><StickyNote size={15} /> Накопленные заметки</h3>
-            <button onClick={() => takeNotes(pendingNotes.map((n) => n.id))} className="text-xs px-2.5 py-1 rounded-full border border-border hover:bg-muted">Все в разбор</button>
-          </div>
-          <p className="text-[11px] text-muted-foreground">Заметка уходит в поле выше — после «Разобрать» её можно подтвердить как задачу, проект или повтор. Можно и оставить как есть.</p>
-          {pendingNotes.map((n) => (
-            <div key={n.id} data-fx-row className="flex items-start gap-2 rounded-lg bg-muted/30 p-2">
-              <p className="flex-1 min-w-0 text-sm whitespace-pre-wrap break-words">{n.text}</p>
-              <button onClick={() => takeNotes([n.id])} className="text-xs px-2 py-1 rounded border border-border hover:bg-muted shrink-0">В разбор</button>
-              <button onClick={(e) => { burnInPlace(e.currentTarget, { text: n.text }); deleteNote(n); }} className="p-1.5 text-muted-foreground hover:text-destructive shrink-0" title="Удалить заметку"><Trash2 size={14} /></button>
-            </div>
-          ))}
-        </div>
       )}
 
       {processedNotes.length > 0 && (

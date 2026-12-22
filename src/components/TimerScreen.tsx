@@ -4,6 +4,7 @@ import { useApp } from "@/App";
 import { getRandomBackgroundForCategory } from "@/lib/assets";
 import { NextMinuteSheet } from "@/components/NextMinuteSheet";
 import { foldToBox } from "@/lib/paperFx";
+import { haptic } from "@/lib/haptics";
 import { X, Play, Pause, RotateCcw, Check, Undo2, Volume2, VolumeX, Shuffle, Lightbulb } from "lucide-react";
 
 
@@ -135,6 +136,7 @@ export function TimerScreen({ task, onClose }: Props) {
     setRunning(false);
     setFinished(false);
     setMicroRest(MICRO_RESTS[Math.floor(Math.random() * MICRO_RESTS.length)]);
+    haptic("success");
     completeTaskWithRecurrence(task.id);
     setDone(true);
   };
@@ -146,6 +148,7 @@ export function TimerScreen({ task, onClose }: Props) {
 
   const completeTask = (source?: Element | null) => {
     saveTimeSpent();
+    haptic("success");
     foldToBox(source, { text: task.text, category: task.category });
     completeTaskWithRecurrence(task.id);
     onClose();

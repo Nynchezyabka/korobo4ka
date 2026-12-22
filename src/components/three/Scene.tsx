@@ -44,11 +44,12 @@ function CameraRig({ stacked }: { stacked: boolean }) {
     if (stacked) {
       // Вписываем стопку в свободную область между шапкой и быстрым вводом.
       // Так её размер остаётся стабильным на низких и высоких телефонах.
-      const safeTop = 112;
-      const safeBottom = 118;
+      // Сверху — название, дата и «Где я сейчас»; снизу — строка мыслей и нижнее меню.
+      const safeTop = 128;
+      const safeBottom = 150;
       const usableFraction = THREE.MathUtils.clamp(
         (size.height - safeTop - safeBottom) / size.height,
-        0.58,
+        0.5,
         0.76,
       );
       // Дополнительный запас учитывает крышки, поворот и перспективу ближней грани.
@@ -57,7 +58,7 @@ function CameraRig({ stacked }: { stacked: boolean }) {
       const distance = THREE.MathUtils.clamp(
         framedHeight / (2 * Math.tan(fov / 2) * usableFraction),
         6.2,
-        7.2,
+        8.4,
       );
       pos.set(0, 1.48, distance);
       look.set(0, 1.08, 0);

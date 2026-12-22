@@ -19,6 +19,8 @@ import { ThreeDashboard } from "@/components/ThreeDashboard";
 import { InfoPage } from "@/components/InfoPage";
 import { TemplatesPanel } from "@/components/TemplatesPanel";
 import { AppSidebar, PageId } from "@/components/AppSidebar";
+import { MobileNav } from "@/components/MobileNav";
+import { haptic } from "@/lib/haptics";
 import { HistoryModal } from "@/components/HistoryModal";
 import { OnboardingScreen } from "@/components/OnboardingScreen";
 import { QuickAddBar } from "@/components/QuickAddBar";
@@ -363,7 +365,7 @@ export default function App() {
     const here = getCurrentLocation();
     const fitting = active.filter((t) => fitsLocation(t, here));
     if (active.length === 0) {
-      toast.info("Нет активных задач в этой категории!");
+      toast.info("В этой коробочке пусто — можно выдохнуть");
       return;
     }
     if (fitting.length === 0) {
@@ -371,6 +373,7 @@ export default function App() {
       return;
     }
     const task = fitting[Math.floor(Math.random() * fitting.length)];
+    haptic("light");
     openTimer(task);
   }, [tasks, openTimer]);
 
@@ -431,8 +434,8 @@ export default function App() {
         return <InfoPage />;
       default:
         return is3dMode(visualMode)
-          ? <><LocationToggle className="relative z-20 pointer-events-auto mb-1" /><ThreeDashboard onRandomTask={handleRandomTask} onViewTasks={handleViewTasks} /></>
-          : <><LocationToggle className="mb-3" /><Dashboard onRandomTask={handleRandomTask} onViewTasks={handleViewTasks} /></>;
+          ? <ThreeDashboard onRandomTask={handleRandomTask} onViewTasks={handleViewTasks} />
+          : <Dashboard onRandomTask={handleRandomTask} onViewTasks={handleViewTasks} />;
     }
   };
 
@@ -444,7 +447,13 @@ export default function App() {
         onOpenSettings={() => setSettingsOpen(true)}
       />
 
-      <div className="ml-12 transition-all duration-300">
+      <MobileNav
+        currentPage={currentPage}
+        onNavigate={(p) => { if (p !== "tasks") setTasksFilter(null); setCurrentPage(p); }}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
+
+      <div className="md:ml-12 transition-all duration-300">
         <div className={is3dMode(visualMode) && currentPage === "home" ? "relative z-10 mx-auto p-2.5" : "max-w-4xl mx-auto p-2.5 pb-32"}>
           {/* Header */}
           <header className={is3dMode(visualMode) && currentPage === "home" ? "three-header pointer-events-none relative z-20 text-center pt-1" : "text-center mb-4 pt-1 relative"}>
@@ -457,15 +466,20 @@ export default function App() {
                 <ArrowLeft size={16} /> <span className="hidden sm:inline">Назад</span>
               </button>
             )}
-            <div className="theme-toggle-wrap absolute right-0 top-1 flex items-center gap-1.5 z-10">
-              <div className="pointer-events-auto"><ThemeToggle mode={visualMode} onChange={setVisualMode} /></div>
+            <div className="theme-toggle-wrap pointer-events-auto absolute right-0 top-1 flex items-center gap-1.5 z-10">
+              <ThemeToggle mode={visualMode} onChange={setVisualMode} />
             </div>
-            <h1 className="font-display text-2xl sm:text-4xl text-primary drop-shadow-sm animate-fade-in px-10">
+            <h1 className="font-display text-2xl sm:text-4xl text-primary drop-shadow-sm animate-fade-in px-20 sm:px-24">
               🎁 КОРОБОЧКА {APP_VERSION}
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground mt-1 capitalize animate-fade-in">
               {headerDate}
             </p>
+            {currentPage === "home" && (
+              <div className="mt-2 flex justify-center">
+                <LocationToggle className="pointer-events-auto" />
+              </div>
+            )}
           </header>
 
           {/* Page content */}
