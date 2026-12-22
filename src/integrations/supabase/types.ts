@@ -21,6 +21,7 @@ export type Database = {
           updated_at: string
           used: number
         }
+        ComputedFields: never
         Insert: {
           id: string
           limit_total?: number
@@ -40,8 +41,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      demo_consume: { Args: never; Returns: number }
-      demo_release: { Args: never; Returns: undefined }
+      demo_consume: { Args: Record<PropertyKey, never>; Returns: number }
+      demo_release: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       [_ in never]: never
